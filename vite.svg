@@ -1,0 +1,70 @@
+import { useSelector, useDispatch } from "react-redux";
+import { addPost, deletePost } from "./features/posts/postsSlice";
+
+function App() {
+  const posts = useSelector((state) => state.posts.posts);
+  const platforms = useSelector(
+    (state) => state.platforms.platforms
+  );
+
+  const dispatch = useDispatch();
+
+  const handleAddPost = () => {
+    dispatch(
+      addPost({
+        id: Date.now(),
+        title: "New Post",
+        content: "This is Redux Toolkit",
+        platform: "Facebook",
+      })
+    );
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Social Media Scheduler</h1>
+
+      <button onClick={handleAddPost}>
+        Add Post
+      </button>
+
+      <h2>Platforms</h2>
+
+      <ul>
+        {platforms.map((platform, index) => (
+          <li key={index}>{platform}</li>
+        ))}
+      </ul>
+
+      <h2>Posts</h2>
+
+      {posts.map((post) => (
+        <div
+          key={post.id}
+          style={{
+            border: "1px solid gray",
+            padding: "10px",
+            margin: "10px 0",
+          }}
+        >
+          <h3>{post.title}</h3>
+
+          <p>{post.content}</p>
+
+          <strong>{post.platform}</strong>
+
+          <br />
+          <br />
+
+          <button
+            onClick={() => dispatch(deletePost(post.id))}
+          >
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
